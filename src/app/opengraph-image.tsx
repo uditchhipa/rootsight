@@ -47,7 +47,7 @@ export default function OpenGraphImage() {
             SEE THE ROOT OF EVERY THREAT.
           </div>
           <div style={{ fontSize: 28, color: "#A1A1AA" }}>
-            Law Enforcement Automation • Offensive Security • Threat Intel
+            Malware Analysis • OSINT Pipelines • LLM Automation • VAPT
           </div>
         </div>
 

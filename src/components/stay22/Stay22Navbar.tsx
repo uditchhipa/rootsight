@@ -93,40 +93,41 @@ export function Stay22Navbar() {
                 <div className="absolute top-full -left-4 pt-2 w-64">
                   <div className="bg-[#ffb200] text-[#262222] rounded-xl p-3 shadow-2xl border border-black/10 flex flex-col gap-1 text-sm font-semibold">
                     <a
-                      href="#solutions"
+                      href="#products"
                       className="px-3 py-2 rounded-lg hover:bg-black/10 transition-colors"
                     >
-                      Investigation Automation
+                      Malware Analyzer (Static + Dynamic)
                     </a>
                     <a
-                      href="#solutions"
+                      href="#products"
                       className="px-3 py-2 rounded-lg hover:bg-black/10 transition-colors"
                     >
-                      Adversarial Red Teaming
+                      OSINT Investigation Pipeline
                     </a>
                     <a
-                      href="#solutions"
+                      href="#products"
                       className="px-3 py-2 rounded-lg hover:bg-black/10 transition-colors"
                     >
-                      OSINT &amp; Threat Intelligence
+                      Custom LLM Automation
                     </a>
                     <a
-                      href="#solutions"
+                      href="#products"
                       className="px-3 py-2 rounded-lg hover:bg-black/10 transition-colors"
                     >
-                      Sovereign Forensics Cloud
+                      VAPT Services
                     </a>
                   </div>
                 </div>
               )}
             </div>
 
-            {/* Platform Link */}
+            {/* Live Lab Link */}
             <a
-              href="#products"
-              className="hover:text-black/70 transition-colors py-2"
+              href="#live-lab"
+              className="hover:text-black/70 transition-colors py-2 flex items-center gap-1.5"
             >
-              Platform
+              <span className="w-1.5 h-1.5 rounded-full bg-[#262222] animate-pulse" />
+              <span>Live Lab</span>
             </a>
 
             {/* Leadership Link */}
@@ -235,12 +236,12 @@ export function Stay22Navbar() {
             </svg>
           </a>
 
-          {/* Request Briefing Button (Yellow Capsule) */}
+          {/* Book a Demo Button (Yellow Capsule) */}
           <a
             href="#contact"
             className="bg-[#ffb200] text-[#262222] font-bold text-sm px-5 py-2.5 rounded-full hover:bg-[#ffa000] hover:scale-105 transition-all shadow-md whitespace-nowrap"
           >
-            Request Briefing
+            Book a Demo
           </a>
 
           {/* Mobile Menu Toggle Button */}
@@ -271,7 +272,14 @@ export function Stay22Navbar() {
               onClick={() => setMobileOpen(false)}
               className="py-1 hover:text-black/70"
             >
-              Platform
+              Products &amp; Services
+            </a>
+            <a
+              href="#live-lab"
+              onClick={() => setMobileOpen(false)}
+              className="py-1 hover:text-black/70"
+            >
+              Live Lab
             </a>
             <a
               href="#case-studies"
@@ -300,7 +308,7 @@ export function Stay22Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="w-full text-center bg-[#262222] text-[#f2e4d8] py-2.5 rounded-full font-bold text-sm"
               >
-                Request Briefing
+                Book a Demo
               </a>
             </div>
           </div>

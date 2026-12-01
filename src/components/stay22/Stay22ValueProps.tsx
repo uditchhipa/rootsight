@@ -1,33 +1,33 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RiveAnimation } from "./RiveAnimation";
 import { Fit, Alignment } from "@rive-app/react-canvas";
+import { MalwareOsintLiveVisual, LlmVaptLiveVisual } from "./MinimalCardVisuals";
 
-const LEA_TICKER_ITEMS = [
-  "Tower Dump Analysis",
-  "Geo-Temporal Mapping",
-  "IPDR Correlation",
-  "CDR Ingestion",
-  "Multi-Carrier Normalization",
-  "Suspect Geo-Profiling",
-  "Chain of Custody Reports",
-  "Cyber Crime Cells",
-  "Digital Forensics Lab",
+const INTEL_TICKER_ITEMS = [
+  "Static Code Decompilation",
+  "Dynamic Sandbox Execution",
+  "App Data-Flow Mapping",
+  "Hidden Endpoint Detection",
+  "Live Traffic Interception",
+  "OSINT Entity Resolution",
+  "Digital Footprint Profiling",
+  "Identity Link Graphs",
+  "Investigation Dossiers",
 ];
 
-const ENTERPRISE_TICKER_ITEMS = [
-  "Zero Day Research",
-  "Adversarial Red Team",
-  "Sovereign Telemetry",
-  "Kernel Sandboxing",
-  "Kernel Exploit Defense",
-  "Threat Attribution",
-  "Air-Gapped Deployment",
-  "SOC Automation",
-  "BFSI Compliance",
+const AUTOMATION_VAPT_TICKER_ITEMS = [
+  "Custom LLM Workflows",
+  "Agentic AI Pipelines",
+  "Automated Triage & Reporting",
+  "Private On-Prem AI",
+  "Web App VAPT",
+  "Android & iOS Pentesting",
+  "API Security Audits",
+  "Cloud & Network Hardening",
+  "Compliance Re-Testing",
 ];
 
 export function Stay22ValueProps() {
@@ -110,21 +110,21 @@ export function Stay22ValueProps() {
       {/* ========================================================
           SECTION 1: Step through.
           ======================================================== */}
-      <section id="step-through" className="py-20 md:py-28 text-center px-6 relative z-10">
+      <section id="step-through" className="py-14 md:py-20 text-center px-6 relative z-10">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
           <h2
-            className="font-heading text-4xl sm:text-6xl md:text-7xl font-normal leading-[0.95] tracking-tight text-[#262222]"
+            className="font-heading text-4xl sm:text-5xl md:text-6xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
           >
             Step through.
           </h2>
 
-          <nav className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <nav className="mt-6 flex flex-wrap items-center justify-center gap-3.5">
             <a
-              href="#products"
+              href="#live-lab"
               className="stay22-btn-yellow flex items-center gap-2 group shadow-lg hover:scale-105 transition-all"
             >
-              <span>Deploy Investigation Tech</span>
+              <span>Try Interactive Live Lab</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
 
@@ -132,7 +132,7 @@ export function Stay22ValueProps() {
               href="#contact"
               className="stay22-btn-primary flex items-center gap-2 group shadow-lg hover:scale-105 transition-all"
             >
-              <span>Request Briefing</span>
+              <span>Book a Demo</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
           </nav>
@@ -140,25 +140,25 @@ export function Stay22ValueProps() {
       </section>
 
       {/* ========================================================
-          SECTION 2: The sovereign partner. & STACKED CARDS
+          SECTION 2: Your Cyber & AI Partner & STACKED CARDS
           ======================================================== */}
-      <section id="solutions" className="py-16 md:py-24 px-4 sm:px-8 lg:px-12 border-t border-[#262222]/10 relative z-10">
-        <div className="max-w-5xl mx-auto text-center mb-16 md:mb-20">
+      <section id="solutions" className="py-12 md:py-16 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 relative z-10">
+        <div className="max-w-4xl mx-auto text-center mb-10 md:mb-12">
           <h2
-            className="font-heading text-4xl sm:text-6xl md:text-7xl font-normal leading-[0.95] tracking-tight text-[#262222]"
+            className="font-heading text-3xl sm:text-5xl md:text-6xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
           >
-            The{" "}
+            Your{" "}
             <em
               className="font-serif italic font-normal text-[#262222]"
               style={{ fontFamily: "'Exposure', Georgia, serif", fontStyle: "italic" }}
             >
-              sovereign
+              cyber &amp; AI
             </em>{" "}
             partner.
           </h2>
-          <p className="mt-5 text-lg sm:text-2xl text-[#262222]/80 max-w-2xl mx-auto font-medium">
-            Giving time back to investigators and moving defense forward.
+          <p className="mt-3 text-base sm:text-xl text-[#262222]/80 max-w-2xl mx-auto font-medium">
+            Exposing where app data goes, accelerating OSINT investigations, automating workflows with LLMs, and hardening every system.
           </p>
         </div>
 
@@ -171,73 +171,67 @@ export function Stay22ValueProps() {
             gridTemplateRows: `repeat(2, auto)`,
           }}
         >
-          {/* CARD 1 (Law Enforcement & Forensics): Spans Row 1 to Row 2, Sticking at top: 96px */}
+          {/* CARD 1 (Malware Analyzer & OSINT Pipeline): Fits cleanly on one viewport */}
           <article
             ref={card1Ref}
             id="creators"
-            className="pb-row-stacked-content__content rounded-[32px] md:rounded-[40px] bg-[#ffb200] text-[#2a2626] p-6 sm:p-10 md:p-14 shadow-2xl overflow-hidden grid lg:grid-cols-12 gap-8 items-center z-10 will-change-transform"
+            className="pb-row-stacked-content__content rounded-[28px] md:rounded-[32px] bg-[#ffb200] text-[#2a2626] p-5 sm:p-7 md:p-9 shadow-2xl overflow-hidden grid lg:grid-cols-12 gap-6 items-center z-10 will-change-transform"
             style={{
               gridColumn: "1",
               gridRow: "1 / span 2",
               position: "sticky",
-              top: "96px",
+              top: "86px",
               alignSelf: "start",
               transformOrigin: "top center",
               transition: "transform 0.08s ease-out, filter 0.08s ease-out",
             }}
           >
-            <div className="lg:col-span-6 space-y-6 flex flex-col justify-between h-full">
-              <div className="space-y-4">
-                <span className="inline-block text-xs font-extrabold uppercase tracking-widest bg-black/10 px-3.5 py-1.5 rounded-full">
-                  Law Enforcement &amp; Forensics
+            <div className="lg:col-span-6 space-y-3.5 flex flex-col justify-between">
+              <div className="space-y-2.5">
+                <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-black/10 px-3 py-1 rounded-full">
+                  Malware Analysis &amp; OSINT Intelligence
                 </span>
                 <h3
-                  className="font-heading text-3xl sm:text-5xl md:text-5xl font-normal leading-[1.05]"
+                  className="font-heading text-2xl sm:text-4xl font-normal leading-[1.06]"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  For elite investigators who want to <br />
-                  <em className="font-serif italic">close cases faster</em>
+                  Track where every byte goes &amp;{" "}
+                  <em className="font-serif italic">investigate anyone faster</em>
                 </h3>
-                <p className="text-base sm:text-lg text-[#2a2626]/85 leading-relaxed font-medium">
-                  <strong>You didn&apos;t enter intelligence work to manually parse endless spreadsheets. </strong>
-                  Rootsight turns fragmented telecom logs, CDRs, and IPDR traces into conclusive evidentiary timelines with zero manual overhead.
+                <p className="text-sm sm:text-base text-[#2a2626]/85 leading-relaxed font-medium">
+                  <strong>Stop guessing what suspicious apps transmit or wasting days chasing scattered leads. </strong>
+                  Our Malware Analyzer pairs static and dynamic analysis to reveal hidden data destinations, while our OSINT Pipeline turns a single clue into a verified dossier.
                 </p>
               </div>
 
-              {/* Tag pill */}
-              <div className="flex flex-col gap-2 pt-1">
-                <span className="text-xs uppercase tracking-wider font-bold opacity-75">
-                  Explore by operational scope :
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#2a2626]/40 text-xs font-extrabold uppercase tracking-wide hover:bg-[#2a2626] hover:text-[#ffb200] transition-colors"
-                  >
-                    Cyber Crime Cells
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#2a2626]/40 text-xs font-extrabold uppercase tracking-wide hover:bg-[#2a2626] hover:text-[#ffb200] transition-colors"
-                  >
-                    State Police CID
-                  </a>
-                  <a
-                    href="#contact"
-                    className="inline-flex items-center px-4 py-1.5 rounded-full border border-[#2a2626]/40 text-xs font-extrabold uppercase tracking-wide hover:bg-[#2a2626] hover:text-[#ffb200] transition-colors"
-                  >
-                    Digital Forensics
-                  </a>
-                </div>
+              <div className="flex flex-wrap gap-1.5">
+                <a
+                  href="#products"
+                  className="inline-flex items-center px-3 py-1 rounded-full border border-[#2a2626]/40 text-[11px] font-extrabold uppercase tracking-wide hover:bg-[#2a2626] hover:text-[#ffb200] transition-colors"
+                >
+                  Static &amp; Dynamic Lab
+                </a>
+                <a
+                  href="#products"
+                  className="inline-flex items-center px-3 py-1 rounded-full border border-[#2a2626]/40 text-[11px] font-extrabold uppercase tracking-wide hover:bg-[#2a2626] hover:text-[#ffb200] transition-colors"
+                >
+                  App Data-Flow
+                </a>
+                <a
+                  href="#products"
+                  className="inline-flex items-center px-3 py-1 rounded-full border border-[#2a2626]/40 text-[11px] font-extrabold uppercase tracking-wide hover:bg-[#2a2626] hover:text-[#ffb200] transition-colors"
+                >
+                  OSINT Pipeline
+                </a>
               </div>
 
               {/* Running Horizontal Marquee Ticker 1 */}
-              <div className="w-full overflow-hidden py-3 border-y border-black/10 my-3">
-                <div className="animate-ticker flex items-center gap-8 whitespace-nowrap">
-                  {[...LEA_TICKER_ITEMS, ...LEA_TICKER_ITEMS].map((name, i) => (
+              <div className="w-full overflow-hidden py-2 border-y border-black/10">
+                <div className="animate-ticker flex items-center gap-6 whitespace-nowrap">
+                  {[...INTEL_TICKER_ITEMS, ...INTEL_TICKER_ITEMS].map((name, i) => (
                     <span
                       key={i}
-                      className="text-sm md:text-base font-bold text-[#2a2626]/80 flex items-center gap-4"
+                      className="text-xs sm:text-sm font-bold text-[#2a2626]/80 flex items-center gap-3"
                     >
                       <span>{name}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-black/30" />
@@ -246,41 +240,20 @@ export function Stay22ValueProps() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div>
                 <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 bg-[#2a2626] text-[#f2e4d8] hover:bg-black px-7 py-3.5 rounded-full font-bold text-sm tracking-tight transition-all shadow-md hover:scale-105"
+                  href="#live-lab"
+                  className="inline-flex items-center gap-2 bg-[#2a2626] text-[#f2e4d8] hover:bg-black px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight transition-all shadow-md hover:scale-105"
                 >
-                  <span>Explore Investigation Tech</span>
+                  <span>Test Malware &amp; OSINT Live</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </a>
               </div>
             </div>
 
-            {/* Right Media: bike-women.jpg with organic SVG mask */}
+            {/* Right Media: Bespoke live-animated Malware & OSINT telemetry visual */}
             <div className="lg:col-span-6 relative flex justify-center items-center">
-              <div className="relative w-full aspect-[4/3] rounded-[24px] md:rounded-[32px] overflow-hidden shadow-2xl group border-2 border-black/5 bg-[#ffb200]">
-                <Image
-                  src="/stay22/images/bike-women.jpg"
-                  alt="Investigation field specialists"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                {/* Organic Stay22 SVG Mask Overlay (Desktop) */}
-                <svg
-                  className="hidden xl:block absolute inset-0 w-full h-full pointer-events-none text-[#ffb200]"
-                  viewBox="0 0 682 582"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M137.241 0.000114441C134.887 1.41299 132.531 2.8503 130.176 4.31554C40.2492 60.2626 -15.6004 133.022 5.43164 166.828C20.6958 191.362 72.2582 188.636 133.768 163.91C35.6756 259.162 -3.41151 381.761 46.1914 473.31C111.602 594.032 306.467 615.045 481.435 520.243C579.039 467.359 649.833 389.606 682 310.23V645H0V0.000114441H137.241ZM682 134.187C708.647 186.704 706.834 248.95 682 310.23V134.187ZM682 134.187C681.289 132.785 680.557 131.391 679.806 130.003C619.883 19.4093 451.318 -7.50425 288.935 61.6437C310.311 39.7803 325.266 18.3677 331.809 0.000114441H682V134.187ZM137.241 0.000114441C224.768 -52.5341 310.602 -68.6944 331.084 -35.7743C336.896 -26.4318 336.836 -14.115 331.809 0.000114441H137.241Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
+              <MalwareOsintLiveVisual />
             </div>
           </article>
 
@@ -292,74 +265,68 @@ export function Stay22ValueProps() {
             style={{
               gridColumn: "1",
               gridRow: "1 / span 1",
-              height: `${card1Height + 120}px`,
+              height: `${card1Height + 60}px`,
               visibility: "hidden",
             }}
             aria-hidden="true"
           />
 
-          {/* CARD 2 (Enterprises & Critical Infrastructure): Placed in Row 2, Sticking at top: 104px and sliding OVER Card 1 */}
+          {/* CARD 2 (LLM Workflow Automation & VAPT Services): Fits cleanly on one viewport */}
           <article
             ref={card2Ref}
             id="platforms"
-            className="pb-row-stacked-content__content rounded-[32px] md:rounded-[40px] bg-[#2a2626] text-[#f2e4d8] p-6 sm:p-10 md:p-14 shadow-[0_-25px_60px_rgba(0,0,0,0.55)] overflow-hidden grid lg:grid-cols-12 gap-8 items-center z-20 will-change-transform"
+            className="pb-row-stacked-content__content rounded-[28px] md:rounded-[32px] bg-[#2a2626] text-[#f2e4d8] p-5 sm:p-7 md:p-9 shadow-[0_-25px_60px_rgba(0,0,0,0.55)] overflow-hidden grid lg:grid-cols-12 gap-6 items-center z-20 will-change-transform"
             style={{
               gridColumn: "1",
               gridRow: "2 / span 1",
               position: "sticky",
-              top: "104px",
+              top: "94px",
               alignSelf: "start",
               transformOrigin: "top center",
               transition: "transform 0.08s ease-out",
             }}
           >
-            <div className="lg:col-span-6 space-y-6 flex flex-col justify-between h-full order-2 lg:order-1">
-              <div className="space-y-4">
-                <span className="inline-block text-xs font-extrabold uppercase tracking-widest bg-white/10 text-[#ffb200] px-3.5 py-1.5 rounded-full">
-                  Enterprises &amp; Critical Infra
+            <div className="lg:col-span-6 space-y-3.5 flex flex-col justify-between order-2 lg:order-1">
+              <div className="space-y-2.5">
+                <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest bg-white/10 text-[#ffb200] px-3 py-1 rounded-full">
+                  LLM Workflow Automation &amp; VAPT Services
                 </span>
                 <h3
-                  className="font-heading text-3xl sm:text-5xl md:text-5xl font-normal leading-[1.05] text-white"
+                  className="font-heading text-2xl sm:text-4xl font-normal leading-[1.06] text-white"
                   style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  For security leaders looking to <em className="font-serif italic text-[#ffb200]">eliminate blindspots</em>
+                  Give us your problem to automate—and <em className="font-serif italic text-[#ffb200]">lock down every flaw</em>
                 </h3>
-                <p className="text-base sm:text-lg text-white/80 leading-relaxed font-medium">
-                  <strong>Your systems are probed daily. Just not on your schedule. </strong><br />
-                  Rootsight deploys continuous offensive adversarial emulation and deep kernel telemetry, finding vulnerabilities before attackers weaponize them.
+                <p className="text-sm sm:text-base text-white/80 leading-relaxed font-medium">
+                  <strong>Manual workflows drain your team; unpatched flaws expose your business. </strong>
+                  Bring us any repetitive operational challenge and we automate it with private LLMs—backed by manual + automated VAPT across web, mobile, API, and cloud.
                 </p>
               </div>
 
-              {/* Tags row */}
-              <div className="flex flex-col gap-2 pt-1">
-                <span className="text-xs uppercase tracking-wider font-bold opacity-75 text-white/70">
-                  Explore by organization type :
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {[
-                    { label: "Banking & BFSI", href: "#contact" },
-                    { label: "Telecom Operators", href: "#contact" },
-                    { label: "Defense & Gov", href: "#contact" },
-                    { label: "Cloud Providers", href: "#contact" },
-                  ].map((item, idx) => (
-                    <a
-                      key={idx}
-                      href={item.href}
-                      className="inline-flex items-center px-4 py-1.5 rounded-full border border-white/20 text-xs font-extrabold uppercase tracking-wide text-white hover:bg-white hover:text-[#2a2626] transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
-                </div>
+              <div className="flex flex-wrap gap-1.5">
+                {[
+                  { label: "Custom LLM Agents", href: "#live-lab" },
+                  { label: "Workflow AI", href: "#live-lab" },
+                  { label: "Web & Mobile VAPT", href: "#products" },
+                  { label: "API & Cloud Audits", href: "#products" },
+                ].map((item, idx) => (
+                  <a
+                    key={idx}
+                    href={item.href}
+                    className="inline-flex items-center px-3 py-1 rounded-full border border-white/20 text-[11px] font-extrabold uppercase tracking-wide text-white hover:bg-white hover:text-[#2a2626] transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                ))}
               </div>
 
               {/* Running Horizontal Marquee Ticker 2 */}
-              <div className="w-full overflow-hidden py-3 border-y border-white/10 my-3">
-                <div className="animate-ticker flex items-center gap-8 whitespace-nowrap">
-                  {[...ENTERPRISE_TICKER_ITEMS, ...ENTERPRISE_TICKER_ITEMS].map((name, i) => (
+              <div className="w-full overflow-hidden py-2 border-y border-white/10">
+                <div className="animate-ticker flex items-center gap-6 whitespace-nowrap">
+                  {[...AUTOMATION_VAPT_TICKER_ITEMS, ...AUTOMATION_VAPT_TICKER_ITEMS].map((name, i) => (
                     <span
                       key={i}
-                      className="text-sm md:text-base font-bold text-white/80 flex items-center gap-4"
+                      className="text-xs sm:text-sm font-bold text-white/80 flex items-center gap-3"
                     >
                       <span className="text-[#ffb200]">{name}</span>
                       <span className="w-1.5 h-1.5 rounded-full bg-white/30" />
@@ -368,41 +335,20 @@ export function Stay22ValueProps() {
                 </div>
               </div>
 
-              <div className="pt-2">
+              <div>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 bg-[#ffb200] text-[#2a2626] hover:bg-[#ffa000] px-7 py-3.5 rounded-full font-bold text-sm tracking-tight transition-all shadow-md hover:scale-105"
+                  className="inline-flex items-center gap-2 bg-[#ffb200] text-[#2a2626] hover:bg-[#ffa000] px-5 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight transition-all shadow-md hover:scale-105"
                 >
-                  <span>Explore Enterprise Defense</span>
+                  <span>Automate &amp; Secure Your Stack</span>
                   <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
                 </a>
               </div>
             </div>
 
-            {/* Right Media: Platform_cie.jpg with organic SVG mask */}
+            {/* Right Media: Bespoke live-animated LLM Automation & VAPT visual */}
             <div className="lg:col-span-6 order-1 lg:order-2 relative flex justify-center items-center">
-              <div className="relative w-full aspect-[4/3] rounded-[24px] md:rounded-[32px] overflow-hidden shadow-2xl group border-2 border-white/10 bg-[#2a2626]">
-                <Image
-                  src="/stay22/images/Platform_cie.jpg"
-                  alt="Security operations center intelligence"
-                  fill
-                  className="object-cover transition-transform duration-700 group-hover:scale-105"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                />
-                {/* Organic Stay22 SVG Mask Overlay (Desktop) */}
-                <svg
-                  className="hidden xl:block absolute inset-0 w-full h-full pointer-events-none text-[#2a2626]"
-                  viewBox="0 0 682 645"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  preserveAspectRatio="none"
-                >
-                  <path
-                    d="M601.856 -0.000289917C536.833 23.1001 464.439 56.0825 390.16 97.6013C387.208 99.2513 383.771 95.2169 385.753 92.4772C401.708 70.4342 407.55 50.9922 399.89 38.2185C382.255 8.81395 299.752 25.8821 215.614 76.3415C131.477 126.801 77.5648 191.544 95.1992 220.949C105.818 238.655 139.956 239.509 183.809 226.371C187.102 225.384 189.627 230.113 186.929 232.243C52.9139 338 -22.4091 441.329 7.52539 492.332C39.4865 546.787 182.031 525.564 354.5 448.535C357.819 447.053 360.889 452.148 358.035 454.399C269.699 524.057 219.952 591.611 239.353 624.666C266.168 670.353 414.927 632.838 571.616 540.874C612.36 516.96 649.627 491.718 682 466.655V645H0V-0.000289917H601.856ZM682 283.827C745.887 266.617 792.826 267.87 806.773 291.633C826.616 325.441 774.126 395.331 682 466.655V283.827ZM682 283.827C663.851 288.716 644.334 295.095 623.817 302.872C620.422 304.159 617.638 298.901 620.606 296.809C642.203 281.597 662.713 266.286 682 251.03V283.827ZM601.856 -0.000289917C732.893 -46.5526 833.998 -52.9645 860.287 -8.17314C890.138 42.6876 815.316 145.581 682 251.03V-0.000289917H601.856Z"
-                    fill="currentColor"
-                  />
-                </svg>
-              </div>
+              <LlmVaptLiveVisual />
             </div>
           </article>
 
@@ -414,7 +360,7 @@ export function Stay22ValueProps() {
             style={{
               gridColumn: "1",
               gridRow: "2 / span 1",
-              height: `${card2Height + 100}px`,
+              height: `${card2Height + 45}px`,
               visibility: "hidden",
             }}
             aria-hidden="true"
@@ -427,40 +373,40 @@ export function Stay22ValueProps() {
           ======================================================== */}
       <section
         ref={oneReasonRef}
-        className="pb-row-text-media-shape py-20 md:py-32 px-4 sm:px-8 lg:px-12 border-t border-[#262222]/10 bg-[#eadecc] relative z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.2)]"
+        className="pb-row-text-media-shape py-14 md:py-20 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 bg-[#eadecc] relative z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.2)]"
       >
-        <div className="max-w-5xl mx-auto text-center mb-12 space-y-4">
+        <div className="max-w-4xl mx-auto text-center mb-8 space-y-3">
           <h2
-            className="font-heading text-4xl sm:text-6xl md:text-7xl font-normal leading-[0.95] tracking-tight text-[#262222]"
+            className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
           >
             One reason to partner
           </h2>
-          <p className="mt-4 text-lg sm:text-xl md:text-2xl text-[#262222]/80 max-w-2xl mx-auto font-medium leading-relaxed">
-            Connect to our sovereign pipeline and your entire intelligence horizon clarifies in real time. From raw digital signals to attribution, containment, and defense.
+          <p className="text-base sm:text-lg text-[#262222]/80 max-w-2xl mx-auto font-medium leading-relaxed">
+            One partner from threat discovery to AI automation. Inspect where apps send data, run deep OSINT investigations, automate manual work with LLMs, and fortify your systems through VAPT.
           </p>
 
-          <nav className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <nav className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#products"
               className="stay22-btn-yellow flex items-center gap-2 group shadow-md hover:scale-105 transition-all"
             >
-              <span>Explore Products</span>
+              <span>Explore Solutions</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
 
             <a
               href="#contact"
-              className="stay22-btn-primary flex items-center gap-2 group shadow-md hover:scale-105 transition-all"
+              className="stay22-btn-primary flex items-center gap-2 group shadow-md hover:scale-105 transition-all py-2.5 px-5"
             >
-              <span>Talk to our team</span>
+              <span>Bring Us Your Problem</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </a>
           </nav>
         </div>
 
-        {/* Wide Interactive Rive Container: onereason.riv */}
-        <div className="max-w-6xl mx-auto relative rounded-[32px] md:rounded-[40px] overflow-hidden shadow-2xl bg-[#ffb200]/10 border border-black/5 aspect-[1333/760] select-none">
+        {/* Wide Interactive Rive Container: sized cleanly to fit single viewport */}
+        <div className="max-w-4xl mx-auto relative rounded-[28px] overflow-hidden shadow-2xl bg-[#ffb200]/10 border border-black/5 aspect-[1333/760] select-none">
           <RiveAnimation
             src="/stay22/onereason.riv"
             stateMachines="State Machine 1"
@@ -535,23 +481,23 @@ export function Stay22ValueProps() {
       <section
         ref={columnsRef}
         id="why-rootsight"
-        className="py-20 md:py-32 px-4 sm:px-8 lg:px-12 border-t border-[#262222]/10 relative z-30 bg-[#f2e4d8]"
+        className="pt-20 pb-14 md:pt-24 md:pb-16 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 relative z-30 bg-[#f2e4d8]"
       >
-        <div className="max-w-5xl mx-auto text-center mb-16 md:mb-20">
+        <div className="max-w-4xl mx-auto text-center mb-10">
           <h2
-            className="font-heading text-4xl sm:text-6xl md:text-7xl font-normal leading-[0.95] tracking-tight text-[#262222]"
+            className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
           >
             Three pillars of Rootsight
           </h2>
         </div>
 
-        {/* 3 Column Feature Cards matching Stay22 official layout */}
-        <div className="max-w-7xl mx-auto grid gap-8 md:grid-cols-3">
-          {/* Column 1: Precision (human.riv) */}
-          <div className="group rounded-[32px] bg-[#faf4ec] border border-[#262222]/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
+        {/* 3 Compact Feature Cards fitting cleanly on one screen */}
+        <div className="max-w-7xl mx-auto grid gap-6 md:grid-cols-3">
+          {/* Column 1: Deep Visibility (human.riv) */}
+          <div className="group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
             <div>
-              <div className="w-full aspect-[447/556] rounded-2xl overflow-hidden mb-6 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
+              <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-4 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
                 <RiveAnimation
                   src="/stay22/human.riv"
                   stateMachines="State Machine 1"
@@ -563,29 +509,29 @@ export function Stay22ValueProps() {
               </div>
 
               <h3
-                className="font-heading text-3xl sm:text-4xl font-normal text-[#262222] tracking-tight mb-3"
+                className="font-heading text-2xl sm:text-3xl font-normal text-[#262222] tracking-tight mb-2"
                 style={{ fontFamily: "'Exposure', Georgia, serif" }}
               >
-                Precision
+                Deep Visibility
               </h3>
-              <p className="text-base text-[#262222]/80 leading-relaxed font-medium">
-                Human-in-the-loop analysis and dedicated cyber intelligence specialists who understand threat actors and adversarial tactics.
+              <p className="text-sm text-[#262222]/80 leading-relaxed font-medium">
+                Static + dynamic malware inspection and automated OSINT pipelines that expose hidden data destinations, covert trackers, and connected identities.
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
-              <span>Expert Support</span>
+            <div className="mt-5 pt-3 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
+              <span>Malware &amp; OSINT Lab</span>
               <span className="text-[#ffb200] font-extrabold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-                Threat Researchers
+                Static + Dynamic
               </span>
             </div>
           </div>
 
-          {/* Column 2: Sovereign (lucrative.riv) */}
-          <div className="group rounded-[32px] bg-[#faf4ec] border border-[#262222]/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
+          {/* Column 2: Security First (lucrative.riv) */}
+          <div className="group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
             <div>
-              <div className="w-full aspect-[447/556] rounded-2xl overflow-hidden mb-6 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
+              <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-4 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
                 <RiveAnimation
                   src="/stay22/lucrative.riv"
                   stateMachines="State Machine 1"
@@ -597,29 +543,29 @@ export function Stay22ValueProps() {
               </div>
 
               <h3
-                className="font-heading text-3xl sm:text-4xl font-normal text-[#262222] tracking-tight mb-3"
+                className="font-heading text-2xl sm:text-3xl font-normal text-[#262222] tracking-tight mb-2"
                 style={{ fontFamily: "'Exposure', Georgia, serif" }}
               >
-                Sovereign
+                Security First
               </h3>
-              <p className="text-base text-[#262222]/80 leading-relaxed font-medium">
-                Zero foreign cloud dependencies, 100% in-country data residency, and full auditability compliant with DPIIT &amp; CERT-In mandates.
+              <p className="text-sm text-[#262222]/80 leading-relaxed font-medium">
+                Manual + automated VAPT and private, on-premises deployment options backed by Startup India (DPIIT) recognition and strict data privacy.
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
-              <span>National Security</span>
+            <div className="mt-5 pt-3 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
+              <span>VAPT &amp; Privacy</span>
               <span className="text-[#ffb200] font-extrabold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-                Air-Gapped Ready
+                On-Prem Ready
               </span>
             </div>
           </div>
 
-          {/* Column 3: Autonomous (effortless.riv) */}
-          <div className="group rounded-[32px] bg-[#faf4ec] border border-[#262222]/10 p-6 sm:p-8 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
+          {/* Column 3: Effortless AI (effortless.riv) */}
+          <div className="group rounded-[26px] bg-[#faf4ec] border border-[#262222]/10 p-5 sm:p-6 flex flex-col justify-between shadow-sm hover:shadow-2xl hover:border-[#ffb200] transition-all duration-300">
             <div>
-              <div className="w-full aspect-[447/556] rounded-2xl overflow-hidden mb-6 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
+              <div className="w-full h-44 sm:h-48 rounded-2xl overflow-hidden mb-4 bg-[#f2e4d8]/40 border border-[#262222]/5 flex items-center justify-center p-2 relative">
                 <RiveAnimation
                   src="/stay22/effortless.riv"
                   stateMachines="State Machine 1"
@@ -631,21 +577,21 @@ export function Stay22ValueProps() {
               </div>
 
               <h3
-                className="font-heading text-3xl sm:text-4xl font-normal text-[#262222] tracking-tight mb-3"
+                className="font-heading text-2xl sm:text-3xl font-normal text-[#262222] tracking-tight mb-2"
                 style={{ fontFamily: "'Exposure', Georgia, serif" }}
               >
-                Autonomous
+                Effortless AI
               </h3>
-              <p className="text-base text-[#262222]/80 leading-relaxed font-medium">
-                Instant correlation and zero-touch evidence pipelines that do the heavy data crunching in seconds, leaving zero blindspots.
+              <p className="text-sm text-[#262222]/80 leading-relaxed font-medium">
+                Give us your complex, repetitive problem—we engineer custom LLM automation pipelines that turn hours of manual effort into effortless execution.
               </p>
             </div>
 
-            <div className="mt-8 pt-4 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
-              <span>Real-Time Engine</span>
+            <div className="mt-5 pt-3 border-t border-[#262222]/10 flex items-center justify-between text-xs font-bold text-[#262222]/70">
+              <span>Applied LLM AI</span>
               <span className="text-[#ffb200] font-extrabold flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#ffb200]" />
-                Automated Pipelines
+                Custom Workflows
               </span>
             </div>
           </div>

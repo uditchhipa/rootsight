@@ -21,15 +21,15 @@ export interface RareFoxCardProps {
 }
 
 export function RareFoxCard({
-  title = "Nexus",
-  ultraText = "NEXUS // ULTRA",
-  engineTag = "CDR & IPDR CORRELATION",
-  cardNumber = "9024  8810  2408  5192",
-  cardHolder = "ROOTSIGHT // TELECOM CORE",
-  validThru = "11/30",
-  engineSpecs = "10M+ RECS/S • <12MS",
-  airgapBadge = "AIR-GAPPED",
-  masterText = "mastercard",
+  title = "Malware Lab",
+  ultraText = "STATIC + DYNAMIC",
+  engineTag = "APP DATA-FLOW ANALYZER",
+  cardNumber = "4096  8820  1337  9042",
+  cardHolder = "ROOTSIGHT // MALWARE LAB",
+  validThru = "24/7",
+  engineSpecs = "STATIC + DYNAMIC • LIVE",
+  airgapBadge = "SANDBOXED",
+  masterText = "rootsight",
 }: RareFoxCardProps) {
   return (
     <div className="rf-card-wrapper">

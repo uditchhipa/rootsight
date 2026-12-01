@@ -7,6 +7,28 @@ import { X } from "lucide-react";
 export function Stay22ChatWidget() {
   const [bubbleOpen, setBubbleOpen] = useState(true);
   const [chatModalOpen, setChatModalOpen] = useState(false);
+  const [inputValue, setInputValue] = useState("");
+  const [messages, setMessages] = useState<Array<{ sender: "bot" | "user"; text: string }>>([
+    {
+      sender: "bot",
+      text: "Hi! Welcome to Rootsight Cyber Technologies. Looking for a Malware Analyzer demo, OSINT Pipeline walkthrough, custom LLM automation, or VAPT scoping?",
+    },
+  ]);
+
+  const handleSend = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = inputValue.trim();
+    if (!trimmed) return;
+    setMessages((prev) => [
+      ...prev,
+      { sender: "user", text: trimmed },
+      {
+        sender: "bot",
+        text: "Thanks for reaching out! Email us at contact@rootsight.in with your scope or drop your email in the footer form and our founding team will follow up quickly.",
+      },
+    ]);
+    setInputValue("");
+  };
 
   return (
     <aside
@@ -87,25 +109,39 @@ export function Stay22ChatWidget() {
             </button>
           </div>
 
-          <div className="p-4 space-y-3 bg-[#faf7f4] h-64 overflow-y-auto text-xs">
-            <div className="bg-white p-3 rounded-xl shadow-sm border border-black/5 max-w-[85%]">
-              Greetings! 👋 Welcome to Rootsight Cyber Technologies. How can our team assist your agency or enterprise today?
-            </div>
-            <div className="bg-[#ffb200]/20 p-2.5 rounded-lg border border-[#ffb200]/40 text-[11px]">
-              Tip: You can request a confidential demonstration of the Nexus CDR Engine or schedule an adversarial red team assessment.
+          <div data-lenis-prevent className="p-4 space-y-3 bg-[#faf7f4] h-64 overflow-y-auto text-xs">
+            {messages.map((msg, idx) => (
+              <div
+                key={idx}
+                className={
+                  msg.sender === "user"
+                    ? "ml-auto bg-[#262222] text-[#f2e4d8] p-3 rounded-xl shadow-sm max-w-[85%]"
+                    : "bg-white text-[#262222] p-3 rounded-xl shadow-sm border border-black/5 max-w-[85%]"
+                }
+              >
+                {msg.text}
+              </div>
+            ))}
+            <div className="bg-[#ffb200]/20 p-2.5 rounded-lg border border-[#ffb200]/40 text-[11px] text-[#262222]">
+              Tip: Ask about Static + Dynamic App Malware Analysis, our OSINT Pipeline, automating a workflow with LLMs, or VAPT audits.
             </div>
           </div>
 
-          <div className="p-3 border-t border-black/5 bg-white flex gap-2">
+          <form onSubmit={handleSend} className="p-3 border-t border-black/5 bg-white flex gap-2">
             <input
               type="text"
-              placeholder="Write a message..."
-              className="flex-1 bg-black/5 rounded-full px-4 py-2 text-xs outline-none focus:ring-1 focus:ring-[#ffb200]"
+              value={inputValue}
+              onChange={(e) => setInputValue(e.target.value)}
+              placeholder="Tell us your problem or request a demo..."
+              className="flex-1 bg-black/5 text-[#262222] rounded-full px-4 py-2 text-xs outline-none focus:ring-1 focus:ring-[#ffb200]"
             />
-            <button className="bg-[#ffb200] text-[#262222] font-bold text-xs px-3.5 py-2 rounded-full hover:bg-[#ffa000] cursor-pointer">
+            <button
+              type="submit"
+              className="bg-[#ffb200] text-[#262222] font-bold text-xs px-3.5 py-2 rounded-full hover:bg-[#ffa000] cursor-pointer"
+            >
               Send
             </button>
-          </div>
+          </form>
         </div>
       )}
     </aside>

@@ -30,10 +30,10 @@ MIT License, Copyright (c) Rafa - https://codepen.io/RAFA3L/pen/ZYbabEa, NK25520
     0 8px 24px 0 rgba(0, 0, 0, 0.35);
   width: 100%;
   max-width: 18.5rem;
-  min-height: 27.5rem;
-  border-radius: 1.6rem;
+  min-height: 21.5rem;
+  border-radius: 1.5rem;
   color: #fff;
-  padding: 1.25rem;
+  padding: 1.1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

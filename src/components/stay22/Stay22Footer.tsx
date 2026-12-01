@@ -10,7 +10,7 @@ export function Stay22Footer() {
   return (
     <>
       <footer
-        id="contact"
+        id="footer"
         className="site-footer bg-[#201c1c] text-[#f2e4d8] pt-12 md:pt-20 pb-8 md:pb-12 relative z-20 font-normal"
         style={{ backgroundColor: "#201c1c", color: "#f2e4d8" }}
       >
@@ -25,32 +25,32 @@ export function Stay22Footer() {
                 </span>
                 <div className="flex flex-col gap-3">
                   <span className="text-white/50 text-xs md:text-sm font-medium">
-                    By Operational Scope
+                    By Capability
                   </span>
                   <ul className="flex flex-col gap-2.5 list-none m-0 p-0 text-xs md:text-sm">
                     <li>
-                      <a href="#solutions" className="hover:text-[#ffb200] transition-colors">
-                        Cyber Crime Cells
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">
+                        App Data-Flow &amp; Malware Analysis
                       </a>
                     </li>
                     <li>
-                      <a href="#solutions" className="hover:text-[#ffb200] transition-colors">
-                        State Police CID &amp; Special Bureaus
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">
+                        Static &amp; Dynamic Sandbox Lab
                       </a>
                     </li>
                     <li>
-                      <a href="#solutions" className="hover:text-[#ffb200] transition-colors">
-                        Banking &amp; Financial Services (BFSI)
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">
+                        OSINT Target Investigations
                       </a>
                     </li>
                     <li>
-                      <a href="#solutions" className="hover:text-[#ffb200] transition-colors">
-                        Critical Telecom Infrastructure
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">
+                        Custom LLM Workflow Automation
                       </a>
                     </li>
                     <li>
-                      <a href="#solutions" className="hover:text-[#ffb200] transition-colors">
-                        Adversarial Red Teaming
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">
+                        Web, Mobile, API &amp; Cloud VAPT
                       </a>
                     </li>
                     <li>
@@ -62,33 +62,27 @@ export function Stay22Footer() {
                 </div>
               </li>
 
-              {/* Column 2: Platform */}
+              {/* Column 2: Products & Services */}
               <li className="flex flex-col gap-4 md:gap-6">
                 <span className="text-[12px] md:text-[13px] uppercase tracking-[0.15em] text-[#ffb200] font-semibold">
-                  Platform
+                  Products &amp; Services
                 </span>
                 <div className="flex flex-col gap-3">
                   <a href="#products" className="text-white/50 text-xs md:text-sm font-medium hover:text-[#ffb200] transition-colors">
-                    Platform overview
+                    Core Offerings
                   </a>
                   <ul className="flex flex-col gap-2.5 list-none m-0 p-0 text-xs md:text-sm">
                     <li>
-                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Nexus (CDR / IPDR)</a>
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Malware Analyzer (Static + Dynamic)</a>
                     </li>
                     <li>
-                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Sentinel (Darknet OSINT)</a>
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">OSINT Investigation Pipeline</a>
                     </li>
                     <li>
-                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Vanguard (Red Team)</a>
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">LLM Automation Studio</a>
                     </li>
                     <li>
-                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Kernel (Binary Sandbox)</a>
-                    </li>
-                    <li>
-                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Trace (Geo-Temporal GIS)</a>
-                    </li>
-                    <li>
-                      <a href="#products" className="hover:text-[#ffb200] transition-colors">Sovereign (Air-Gapped Vault)</a>
+                      <a href="#products" className="hover:text-[#ffb200] transition-colors">VAPT Services</a>
                     </li>
                   </ul>
                 </div>
@@ -105,19 +99,19 @@ export function Stay22Footer() {
                   </span>
                   <ul className="flex flex-col gap-2.5 list-none m-0 p-0 text-xs md:text-sm">
                     <li>
-                      <a href="#about" className="hover:text-[#ffb200] transition-colors">About Us</a>
+                      <a href="#why-rootsight" className="hover:text-[#ffb200] transition-colors">Why Rootsight</a>
                     </li>
                     <li>
-                      <a href="#team" className="hover:text-[#ffb200] transition-colors">Founders Dossier</a>
+                      <a href="#team" className="hover:text-[#ffb200] transition-colors">Founders &amp; Leadership</a>
                     </li>
                     <li>
-                      <a href="#case-studies" className="hover:text-[#ffb200] transition-colors">Case Studies</a>
+                      <a href="#case-studies" className="hover:text-[#ffb200] transition-colors">Field Impact</a>
                     </li>
                     <li>
-                      <a href="#faq" className="hover:text-[#ffb200] transition-colors">Startup India (DPIIT)</a>
+                      <a href="#faq" className="hover:text-[#ffb200] transition-colors">FAQ &amp; Startup India (DPIIT)</a>
                     </li>
                     <li>
-                      <a href="#contact" className="hover:text-[#ffb200] transition-colors">Confidential Inquiries</a>
+                      <a href="#contact" className="hover:text-[#ffb200] transition-colors">Book a Demo / Inquiries</a>
                     </li>
                   </ul>
                 </div>
@@ -157,7 +151,7 @@ export function Stay22Footer() {
               <span>&copy; {new Date().getFullYear()} Rootsight Cyber Technologies. All rights reserved.</span>
               <a href="#" className="hover:text-[#ffb200] transition-colors">Privacy Policy</a>
               <a href="#" className="hover:text-[#ffb200] transition-colors">Terms of Engagement</a>
-              <a href="#" className="hover:text-[#ffb200] transition-colors">Section 65B Compliance</a>
+              <a href="#contact" className="hover:text-[#ffb200] transition-colors">Responsible Disclosure</a>
             </div>
 
             <div className="flex items-center gap-4">
@@ -194,7 +188,7 @@ export function Stay22Footer() {
             {/* Ask AI Section */}
             <div className="flex flex-col gap-3">
               <p className="text-sm font-medium text-white/90">
-                Ask AI how Rootsight protects critical infrastructure &amp; automates investigations
+                Ask AI about Rootsight&apos;s Malware Analyzer, OSINT Pipeline, LLM Automation &amp; VAPT
               </p>
               <div className="flex items-center gap-3">
                 {/* Claude */}
@@ -244,19 +238,19 @@ export function Stay22Footer() {
             {/* Newsletter Subscription */}
             <div className="flex flex-col gap-3">
               <p className="text-sm font-medium text-white/90">
-                Subscribe for Sovereign Threat Intelligence Briefings
+                Get Security Research, AI Automation Updates &amp; Demo Access
               </p>
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
-                  alert("Thank you for subscribing to Rootsight Threat Intelligence updates.");
+                  alert("Thank you! Our team at Rootsight will reach out shortly.");
                 }}
                 className="relative flex items-center max-w-md w-full"
               >
                 <input
                   type="email"
                   required
-                  placeholder="Enter your official / agency email"
+                  placeholder="Enter your work or agency email"
                   className="w-full bg-[#181515] border border-white/20 rounded-full py-3.5 pl-6 pr-14 text-sm text-[#f2e4d8] placeholder:text-white/40 focus:outline-none focus:border-[#ffb200] transition-colors"
                 />
                 <button

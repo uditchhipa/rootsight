@@ -66,8 +66,8 @@ export function Stay22Hero() {
           .
         </h2>
 
-        <p className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-[#262222] text-center font-medium max-w-xl mx-auto tracking-tight">
-          Between complex cyber threat vectors and sovereign, automated resolution.
+        <p className="mt-4 sm:mt-6 text-lg sm:text-xl md:text-2xl text-[#262222] text-center font-medium max-w-2xl mx-auto tracking-tight">
+          Static &amp; dynamic app malware analysis, automated OSINT pipelines, custom LLM workflow automation, and full-spectrum VAPT.
         </p>
       </div>
     </section>

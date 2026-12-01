@@ -7,24 +7,27 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "ROOTSIGHT | Intelligent Cyber Security & Investigation Automation",
+  title: "ROOTSIGHT | Malware Analysis, OSINT Intelligence, LLM Automation & VAPT",
   description:
-    "Rootsight builds sovereign cyber investigation automation, adversarial penetration testing, and real-time threat intelligence pipelines for law enforcement and critical infrastructure. Startup India (DPIIT) Registered.",
+    "Rootsight builds static & dynamic app malware analysis to track where data goes, automated OSINT investigation pipelines, custom LLM workflow automation, and full-spectrum VAPT services. Startup India (DPIIT) Registered.",
   keywords: [
     "Rootsight",
     "Rootsight Cyber Technologies",
-    "Cyber Security Automation",
-    "Investigation Automation",
-    "CDR IPDR Analysis",
-    "Law Enforcement Tech",
-    "Adversarial Red Team",
-    "Threat Intelligence",
+    "Malware Analyzer",
+    "Static and Dynamic Analysis",
+    "App Data Flow Analysis",
+    "OSINT Pipeline",
+    "Investigation Intelligence",
+    "LLM Workflow Automation",
+    "Custom AI Automation",
+    "VAPT Services",
+    "Penetration Testing",
     "Startup India",
   ],
   openGraph: {
-    title: "ROOTSIGHT | Intelligent Cyber Security & Investigation Automation",
+    title: "ROOTSIGHT | Malware Analysis, OSINT Intelligence, LLM Automation & VAPT",
     description:
-      "Sovereign cyber tooling, telecom correlation, and automated digital forensics for law enforcement agencies and enterprise defense.",
+      "Uncover where app data goes with static & dynamic malware analysis, investigate any target with our OSINT pipeline, automate workflows with custom LLMs, and secure systems with VAPT.",
     siteName: "ROOTSIGHT",
     locale: "en_US",
     type: "website",
@@ -37,8 +40,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-[#24133b] text-[#262222] antialiased selection:bg-[#ffb200] selection:text-[#262222]">
+    <html lang="en" suppressHydrationWarning>
+      <body
+        suppressHydrationWarning
+        className="bg-[#24133b] text-[#262222] antialiased selection:bg-[#ffb200] selection:text-[#262222]"
+      >
         {children}
       </body>
     </html>
