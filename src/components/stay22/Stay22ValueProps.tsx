@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { RiveAnimation } from "./RiveAnimation";
 import { Fit, Alignment } from "@rive-app/react-canvas";
 import { MalwareOsintLiveVisual, LlmVaptLiveVisual } from "./MinimalCardVisuals";
+import { RootsightHubDiagram } from "./RootsightHubDiagram";
 
 const INTEL_TICKER_ITEMS = [
   "Static Code Decompilation",
@@ -373,20 +374,20 @@ export function Stay22ValueProps() {
           ======================================================== */}
       <section
         ref={oneReasonRef}
-        className="pb-row-text-media-shape py-14 md:py-20 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 bg-[#eadecc] relative z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.2)]"
+        className="pb-row-text-media-shape pt-20 pb-14 md:pt-24 md:pb-16 px-4 sm:px-8 lg:px-10 border-t border-[#262222]/10 bg-[#eadecc] relative z-30 shadow-[0_-25px_60px_rgba(0,0,0,0.2)]"
       >
-        <div className="max-w-4xl mx-auto text-center mb-8 space-y-3">
+        <div className="max-w-4xl mx-auto text-center mb-7 space-y-2.5">
           <h2
             className="font-heading text-3xl sm:text-5xl font-normal leading-[0.95] tracking-tight text-[#262222]"
             style={{ fontFamily: "'Exposure', Georgia, serif" }}
           >
             One reason to partner
           </h2>
-          <p className="text-base sm:text-lg text-[#262222]/80 max-w-2xl mx-auto font-medium leading-relaxed">
+          <p className="text-sm sm:text-base text-[#262222]/80 max-w-2xl mx-auto font-medium leading-relaxed">
             One partner from threat discovery to AI automation. Inspect where apps send data, run deep OSINT investigations, automate manual work with LLMs, and fortify your systems through VAPT.
           </p>
 
-          <nav className="pt-2 flex flex-wrap items-center justify-center gap-3">
+          <nav className="pt-1 flex flex-wrap items-center justify-center gap-3">
             <a
               href="#products"
               className="stay22-btn-yellow flex items-center gap-2 group shadow-md hover:scale-105 transition-all"
@@ -405,74 +406,8 @@ export function Stay22ValueProps() {
           </nav>
         </div>
 
-        {/* Wide Interactive Rive Container: sized cleanly to fit single viewport */}
-        <div className="max-w-4xl mx-auto relative rounded-[28px] overflow-hidden shadow-2xl bg-[#ffb200]/10 border border-black/5 aspect-[1333/760] select-none">
-          <RiveAnimation
-            src="/stay22/onereason.riv"
-            stateMachines="State Machine 1"
-            fit={Fit.Contain}
-            alignment={Alignment.Center}
-            autoplay={true}
-            className="w-full h-full"
-          />
-
-          {/* Seamless Pixel-Perfect RootSight Brand Overlay across the 3 website pills */}
-          <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-            {/* Pill 1 (Top Lavender Badge) */}
-            <div
-              className="absolute flex items-center justify-center gap-[4%] font-sans font-medium text-[#262222] bg-[#b6adfd] border-[1.5px] border-[#262222] rounded-full shadow-xs tracking-tight"
-              style={{
-                left: "7.4%",
-                top: "66.5%",
-                width: "8.2%",
-                height: "3.7%",
-                fontSize: "clamp(8px, 0.72vw, 12px)",
-              }}
-            >
-              <svg className="w-[18%] h-[55%] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-              <span>RootSight</span>
-            </div>
-
-            {/* Pill 2 (Bottom-Left Light Lavender Badge) */}
-            <div
-              className="absolute flex items-center justify-center gap-[4%] font-sans font-medium text-[#262222] bg-[#f5f3ff] border-[1.5px] border-[#262222] rounded-full shadow-xs tracking-tight"
-              style={{
-                left: "11.8%",
-                top: "71.6%",
-                width: "8.2%",
-                height: "3.7%",
-                fontSize: "clamp(8px, 0.72vw, 12px)",
-              }}
-            >
-              <svg className="w-[18%] h-[55%] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-              <span>RootSight</span>
-            </div>
-
-            {/* Pill 3 (Bottom-Right Lavender Badge) */}
-            <div
-              className="absolute flex items-center justify-center gap-[4%] font-sans font-medium text-[#262222] bg-[#b6adfd] border-[1.5px] border-[#262222] rounded-full shadow-xs tracking-tight"
-              style={{
-                left: "24.9%",
-                top: "71.6%",
-                width: "8.2%",
-                height: "3.7%",
-                fontSize: "clamp(8px, 0.72vw, 12px)",
-              }}
-            >
-              <svg className="w-[18%] h-[55%] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
-                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
-              </svg>
-              <span>RootSight</span>
-            </div>
-          </div>
-        </div>
+        {/* Custom Animated Rootsight Hub-and-Spoke Diagram (replaces travel onereason.riv) */}
+        <RootsightHubDiagram />
       </section>
 
       {/* ========================================================

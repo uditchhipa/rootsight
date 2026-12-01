@@ -44,7 +44,7 @@ export function SmoothScrollProvider({
       const el = document.querySelector(hash);
       if (el instanceof HTMLElement) {
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -24, duration: 1.1 });
+        lenis.scrollTo(el, { offset: 0, duration: 1.05 });
       }
     };
 

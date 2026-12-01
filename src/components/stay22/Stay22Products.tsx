@@ -1,266 +1,502 @@
 "use client";
 
 import React, { useState } from "react";
-import Image from "next/image";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { RareFoxCard } from "./RareFoxCard";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
 
-interface ProductItem {
-  id: string;
-  name: string;
-  category: string;
-  shortTag: string;
-  tagline: string;
-  icon: string;
-  desc: string;
-  highlights: string[];
-  metrics: string;
-  primaryCta: string;
-  secondaryCta: string;
-  cardDetails: {
-    title: string;
-    ultraText: string;
-    engineTag: string;
-    cardNumber: string;
-    cardHolder: string;
-    validThru: string;
-    engineSpecs: string;
-    airgapBadge: string;
-  };
-}
-
-const PRODUCTS: ProductItem[] = [
-  {
-    id: "malware-analyzer",
-    name: "Malware Analyzer",
-    category: "Flagship Product • App Data-Flow Lab",
-    shortTag: "Static + Dynamic App Inspection",
-    tagline: "Know exactly where every app sends your data",
-    icon: "/stay22/images/icon_Map.svg",
-    desc: "Upload any Android, iOS, or desktop application and uncover hidden data exfiltration before it costs you trust, IP, or compliance. Rootsight Malware Analyzer combines deep Static Analysis with live Dynamic Sandbox execution—tracing hidden endpoints, covert trackers, rogue SDKs, and suspicious payloads into a clear, boardroom-ready security verdict.",
-    highlights: [
-      "Static Analysis: Decompilation, permission audits, hardcoded keys, trackers & binary IOCs",
-      "Dynamic Analysis: Isolated sandbox detonation, live traffic interception & runtime API hooking",
-      "Data-Destination Mapping: Pinpoints exact destination IPs, domains, countries & leaked fields",
-      "Ready to Ship & Comply: Executive risk verdicts built for enterprises, fintechs & forensic labs",
-    ],
-    metrics: "Full static + dynamic visibility into app behavior and outbound data flows—delivered in minutes, not days.",
-    primaryCta: "Book Malware Analyzer Demo",
-    secondaryCta: "Request Sample Report",
-    cardDetails: {
-      title: "Malware Lab",
-      ultraText: "STATIC + DYNAMIC",
-      engineTag: "APP DATA-FLOW ANALYZER",
-      cardNumber: "4096  8820  1337  9042",
-      cardHolder: "ROOTSIGHT // MALWARE LAB",
-      validThru: "24/7",
-      engineSpecs: "STATIC + DYNAMIC • LIVE",
-      airgapBadge: "SANDBOXED",
-    },
-  },
-  {
-    id: "osint-pipeline",
-    name: "OSINT Pipeline",
-    category: "Investigation Suite • Entity Intelligence",
-    shortTag: "Find Info on Anyone Faster",
-    tagline: "Uncover verified intelligence on anyone for your investigation",
-    icon: "/stay22/images/icon_Spark.svg",
-    desc: "Turn a single username, email, phone number, domain, or alias into a complete investigative dossier. Our automated OSINT Pipeline sweeps open-source records, digital footprints, social networks, infrastructure trails, and exposure signals—correlating scattered leads into one clean, connected intelligence graph.",
-    highlights: [
-      "Identity Resolution: Pivot seamlessly across phone numbers, emails, handles & aliases",
-      "Connected Entity Graphs: Map linked accounts, associates, domains & digital footprints",
-      "Automated Enrichment: Multi-source sweeps run in parallel with zero manual tab-switching",
-      "Investigation-Ready Exports: Clean, structured dossiers built for cyber teams & agencies",
-    ],
-    metrics: "Compresses days of manual open-source investigation into automated, connected target profiles in minutes.",
-    primaryCta: "Request OSINT Pipeline Demo",
-    secondaryCta: "Explore Investigative Scope",
-    cardDetails: {
-      title: "OSINT Core",
-      ultraText: "INTEL // PIPELINE",
-      engineTag: "TARGET & IDENTITY OSINT",
-      cardNumber: "7420  9914  3108  6521",
-      cardHolder: "ROOTSIGHT // OSINT OPS",
-      validThru: "24/7",
-      engineSpecs: "MULTI-SOURCE • GRAPH",
-      airgapBadge: "INVESTIGATE",
-    },
-  },
-  {
-    id: "llm-automation",
-    name: "LLM Automation",
-    category: "Custom AI Engineering • Bespoke Agents",
-    shortTag: "Bring Your Problem, We Automate",
-    tagline: "Give us your problem. We automate it with LLMs.",
-    icon: "/stay22/images/icon_Nova.svg",
-    desc: "Stuck with repetitive analysis, messy documents, slow reporting, or manual operational bottlenecks? Bring us your toughest workflow problem and we engineer custom LLM pipelines and AI agents tailored to your exact tools—turning hours of manual work into fast, private, one-click execution.",
-    highlights: [
-      "Tailored to Your Bottleneck: From evidence triage and log summaries to custom business ops",
-      "Private & Sovereign AI: Deploy with local or private-cloud LLMs so sensitive data never leaks",
-      "Native Integration: Connects cleanly to your existing APIs, CRMs, databases & security stack",
-      "Human-in-the-Loop Control: Auditable outputs designed to make your team dramatically faster",
-    ],
-    metrics: "Bespoke LLM automation built around your workflow—cutting repetitive manual effort and shipping fast ROI.",
-    primaryCta: "Share Your Problem",
-    secondaryCta: "Book Automation Call",
-    cardDetails: {
-      title: "LLM Studio",
-      ultraText: "AGENTIC // AI",
-      engineTag: "CUSTOM LLM AUTOMATION",
-      cardNumber: "8842  5019  2048  7730",
-      cardHolder: "ROOTSIGHT // AI ENGINE",
-      validThru: "24/7",
-      engineSpecs: "PRIVATE LLM • CUSTOM",
-      airgapBadge: "AUTOMATED",
-    },
-  },
-  {
-    id: "vapt-services",
-    name: "VAPT Services",
-    category: "Offensive Security • Penetration Testing",
-    shortTag: "Web, Mobile, API & Cloud Audits",
-    tagline: "Vulnerability Assessment & Penetration Testing built for real attacks",
-    icon: "/stay22/images/icon_Lift.svg",
-    desc: "Automated checklists miss real attack paths. Our security researchers combine manual exploitation with automated depth across Web Apps, Mobile Apps (Android & iOS), APIs, Cloud, and Networks—exposing chained vulnerabilities and business-logic flaws before adversaries weaponize them.",
-    highlights: [
-      "Full-Stack Coverage: Web apps, Android/iOS mobile, REST/GraphQL APIs, Cloud & Networks",
-      "Manual Exploiter Mindset: Business-logic flaws & chained attack paths beyond scanner noise",
-      "Developer-Ready Reports: Clear PoCs, CVSS severity scoring & step-by-step remediation fixes",
-      "Compliance & Re-Testing: Verification cycles aligned with OWASP, CERT-In, ISO 27001 & SOC 2",
-    ],
-    metrics: "Zero-fluff penetration test reports with rapid patch verification and compliance-ready certification.",
-    primaryCta: "Schedule VAPT Scoping",
-    secondaryCta: "Request Audit Checklist",
-    cardDetails: {
-      title: "VAPT Shield",
-      ultraText: "OFFENSIVE // AUDIT",
-      engineTag: "WEB • MOBILE • API • CLOUD",
-      cardNumber: "9104  3372  6681  4490",
-      cardHolder: "ROOTSIGHT // RED TEAM",
-      validThru: "24/7",
-      engineSpecs: "OWASP • MANUAL VAPT",
-      airgapBadge: "CERTIFIED",
-    },
-  },
-];
+type LabMode = "malware" | "osint" | "llm" | "vapt";
 
 export function Stay22Products() {
-  const [activeTab, setActiveTab] = useState(PRODUCTS[0]);
+  // Interactive micro-states inside each Bento card
+  const [malwareMode, setMalwareMode] = useState<"dynamic" | "static">("dynamic");
+  const [osintActive, setOsintActive] = useState<number>(0);
+  const [llmAutomated, setLlmAutomated] = useState<boolean>(true);
+  const [vaptSurface, setVaptSurface] = useState<"Web" | "Mobile" | "API" | "Cloud">("API");
+
+  const openInLab = (mode: LabMode) => {
+    window.dispatchEvent(new CustomEvent("rootsight:select-lab", { detail: { mode } }));
+    const el = document.getElementById("live-lab");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const openInContact = (service: string, message: string) => {
+    window.dispatchEvent(
+      new CustomEvent("rootsight:prefill-contact", {
+        detail: { service, message },
+      })
+    );
+    const el = document.getElementById("contact");
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const vaptDetails: Record<"Web" | "Mobile" | "API" | "Cloud", { issue: string; fix: string }> = {
+    Web: { issue: "Auth bypass & business-logic chains", fix: "RBAC + CSP verified ✓" },
+    Mobile: { issue: "Insecure storage & SSL pinning flaws", fix: "APK/IPA hardened ✓" },
+    API: { issue: "Cross-tenant IDOR on /v2/invoices", fix: "Object ownership enforced ✓" },
+    Cloud: { issue: "IAM privilege paths & open buckets", fix: "Least-privilege locked ✓" },
+  };
+
+  const osintNodes = [
+    { label: "Handles", meta: "GitHub · Telegram", x: 18, y: 24 },
+    { label: "Domains", meta: "WHOIS · SSL SAN", x: 82, y: 24 },
+    { label: "Breaches", meta: "Email · Phone", x: 82, y: 78 },
+    { label: "Associates", meta: "Linked Graph", x: 18, y: 78 },
+  ];
 
   return (
-    <section id="products" className="pt-24 pb-14 md:pt-24 md:pb-16 bg-[#f2e4d8] border-b border-[#262222]/10 relative z-20">
+    <section
+      id="products"
+      className="pt-28 pb-12 md:pt-28 md:pb-14 bg-[#f2e4d8] border-b border-[#262222]/10 relative z-20"
+    >
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-7 space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-widest text-[#262222]/60">
-            Four specialized capabilities. One unified security &amp; AI partner.
-          </p>
-          <h2
-            className="font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222]"
-            style={{ fontFamily: "'Exposure', Georgia, serif" }}
-          >
-            Built to expose, automate &amp; protect
-          </h2>
-        </div>
-
-        {/* Compact 4-Column Product Switcher */}
-        <div className="grid gap-3 grid-cols-2 lg:grid-cols-4 mb-6">
-          {PRODUCTS.map((prod) => {
-            const isSelected = prod.id === activeTab.id;
-            return (
-              <button
-                key={prod.id}
-                type="button"
-                onClick={() => setActiveTab(prod)}
-                className={`p-3.5 rounded-2xl border text-left transition-all flex items-center gap-3 cursor-pointer ${
-                  isSelected
-                    ? "bg-[#ffb200] text-[#262222] border-black/20 shadow-md"
-                    : "bg-[#FAF4EC] text-[#262222] border-[#262222]/10 hover:border-[#ffb200] hover:bg-white"
-                }`}
-              >
-                <div className={`p-2 rounded-xl shrink-0 ${isSelected ? "bg-black/10" : "bg-[#f2e4d8]"}`}>
-                  <Image src={prod.icon} alt={prod.name} width={20} height={20} className="w-5 h-5 object-contain" />
-                </div>
-                <div className="min-w-0">
-                  <div className="font-bold text-sm sm:text-base leading-tight truncate">{prod.name}</div>
-                  <div className="text-[11px] font-medium opacity-75 truncate mt-0.5">
-                    {prod.shortTag}
-                  </div>
-                </div>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Selected Product Interactive Showcase Card */}
-        <div className="rounded-[28px] bg-[#FAF4EC] border border-[#262222]/10 p-6 sm:p-8 lg:p-10 shadow-xl grid lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ffb200]/20 text-[#262222] font-extrabold text-[11px] uppercase tracking-wider">
-              <span>{activeTab.category}</span>
-            </div>
-
-            <h3
-              className="font-heading text-2xl sm:text-4xl font-normal text-[#262222] tracking-tight leading-[1.06]"
+        {/* Clean Editorial Header (Fits cleanly below floating yellow navbar) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-2 mb-6">
+          <div>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-[#262222]/55">
+              Our Core Projects &amp; Services
+            </span>
+            <h2
+              className="font-heading text-3xl sm:text-5xl font-normal leading-[0.98] tracking-tight text-[#262222] mt-1"
               style={{ fontFamily: "'Exposure', Georgia, serif" }}
             >
-              {activeTab.tagline}
-            </h3>
+              Built to expose, automate &amp; protect
+            </h2>
+          </div>
+          <p className="text-xs sm:text-sm text-[#262222]/70 max-w-sm font-medium md:text-right">
+            Four specialized cyber &amp; AI systems—hover or click any card to inspect live.
+          </p>
+        </div>
 
-            <p className="text-sm sm:text-base text-[#262222]/80 leading-relaxed font-medium">
-              {activeTab.desc}
-            </p>
+        {/* ================================================================
+            ASYMMETRIC EDITORIAL BENTO GRID (Fits cleanly on one desktop screen)
+            Inspired by MILL3/Stay22, Stripe, Linear & Wiz
+            ================================================================ */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* ==============================================================
+              CARD 1 (7 cols): MALWARE ANALYZER — Matte Obsidian Lead Card
+              ============================================================== */}
+          <motion.article
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35 }}
+            className="lg:col-span-7 rounded-[26px] bg-[#201c1c] text-[#f2e4d8] p-6 sm:p-7 flex flex-col justify-between gap-5 relative overflow-hidden group border border-white/10 shadow-xl"
+          >
+            {/* Subtle top-right amber ambient light */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full opacity-20 blur-3xl bg-[#ffb200] group-hover:opacity-30 transition-opacity duration-500"
+            />
 
-            {/* Key Capabilities List */}
-            <ul className="grid sm:grid-cols-2 gap-2.5">
-              {activeTab.highlights.map((item, idx) => (
-                <li
-                  key={idx}
-                  className="p-2.5 rounded-xl bg-white/85 border border-[#262222]/10 flex items-start gap-2 text-xs font-medium text-[#262222]/90 leading-snug"
+            {/* Header + Interactive Static/Dynamic Toggle */}
+            <div className="relative z-10 flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1.5 max-w-md">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#ffb200]">
+                  01 / Malware Analyzer
+                </span>
+                <h3
+                  className="font-heading text-2xl sm:text-3xl font-normal text-white leading-[1.06]"
+                  style={{ fontFamily: "'Exposure', Georgia, serif" }}
                 >
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#ffb200] shrink-0 mt-0.5" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
+                  Know exactly where every app sends your data.
+                </h3>
+                <p className="text-xs sm:text-sm text-[#f2e4d8]/75 leading-relaxed">
+                  Static decompilation + dynamic sandbox execution mapping hidden endpoints, rogue SDKs, and outbound exfiltration.
+                </p>
+              </div>
 
-            <div className="px-3.5 py-2.5 rounded-xl bg-white border border-[#262222]/10 flex items-center gap-2.5 shadow-xs">
-              <CheckCircle2 className="w-4 h-4 text-[#ffb200] shrink-0" />
-              <p className="text-xs sm:text-sm font-bold text-[#262222]">
-                {activeTab.metrics}
+              {/* Clean inline mode switch */}
+              <div className="inline-flex p-0.5 rounded-full bg-white/5 border border-white/15 text-[11px] font-bold shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setMalwareMode("static")}
+                  className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                    malwareMode === "static"
+                      ? "bg-[#ffb200] text-[#201c1c]"
+                      : "text-white/65 hover:text-white"
+                  }`}
+                >
+                  Static
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMalwareMode("dynamic")}
+                  className={`px-3 py-1 rounded-full transition-colors cursor-pointer ${
+                    malwareMode === "dynamic"
+                      ? "bg-[#ffb200] text-[#201c1c]"
+                      : "text-white/65 hover:text-white"
+                  }`}
+                >
+                  Dynamic
+                </button>
+              </div>
+            </div>
+
+            {/* Stripe-Style Minimal Hairline Packet Flow Graphic (Native to card surface) */}
+            <div className="relative z-10 py-3">
+              <div className="relative grid grid-cols-12 items-center gap-2">
+                {/* Source Node */}
+                <div className="col-span-4 sm:col-span-3 px-3 py-2.5 rounded-2xl bg-white/[0.05] border border-white/15 text-left">
+                  <div className="text-[9px] font-mono text-white/45 uppercase">Input Binary</div>
+                  <div className="text-xs font-bold text-white truncate mt-0.5">
+                    APK / IPA / EXE
+                  </div>
+                </div>
+
+                {/* Animated Hairline SVG Branches */}
+                <div className="col-span-3 sm:col-span-4 relative h-20">
+                  <svg viewBox="0 0 180 80" className="w-full h-full overflow-visible" fill="none">
+                    {[
+                      { path: "M 0 40 C 60 40, 100 12, 180 12", color: malwareMode === "dynamic" ? "#ff4d4f" : "#ffb200", dur: "1.6s" },
+                      { path: "M 0 40 L 180 40", color: "#ffb200", dur: "2.0s" },
+                      { path: "M 0 40 C 60 40, 100 68, 180 68", color: "#10b981", dur: "2.3s" },
+                    ].map((line, idx) => (
+                      <g key={`${malwareMode}-${idx}`}>
+                        <path
+                          d={line.path}
+                          stroke={line.color}
+                          strokeWidth="1.5"
+                          strokeOpacity="0.45"
+                        />
+                        <circle r="3" fill={line.color}>
+                          <animateMotion dur={line.dur} repeatCount="indefinite" path={line.path} />
+                        </circle>
+                      </g>
+                    ))}
+                  </svg>
+                </div>
+
+                {/* Live Destination Outcomes */}
+                <div className="col-span-5 space-y-1.5">
+                  {(malwareMode === "dynamic"
+                    ? [
+                        { label: "Moscow · SMS OTP", tone: "text-[#ff8780] border-[#ff4d4f]/35 bg-[#ff4d4f]/10" },
+                        { label: "Hong Kong · Device IMEI", tone: "text-[#ffb200] border-[#ffb200]/35 bg-[#ffb200]/10" },
+                        { label: "Mumbai · Verified TLS", tone: "text-[#34d399] border-[#10b981]/35 bg-[#10b981]/10" },
+                      ]
+                    : [
+                        { label: "READ_SMS + Accessibility", tone: "text-[#ff8780] border-[#ff4d4f]/35 bg-[#ff4d4f]/10" },
+                        { label: "XOR-Packed DEX Loader", tone: "text-[#ffb200] border-[#ffb200]/35 bg-[#ffb200]/10" },
+                        { label: "Pinned Certs Verified", tone: "text-[#34d399] border-[#10b981]/35 bg-[#10b981]/10" },
+                      ]
+                  ).map((row) => (
+                    <div
+                      key={row.label}
+                      className={`px-2.5 py-1 rounded-lg border text-[10px] font-mono font-bold truncate ${row.tone}`}
+                    >
+                      {row.label}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Action Row */}
+            <div className="relative z-10 pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-[11px] font-mono text-white/55">
+                Executive risk verdict &amp; compliance PDF in minutes
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openInLab("malware")}
+                  className="text-xs font-bold text-[#ffb200] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>Try Live Sandbox</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openInContact(
+                      "Malware Analyzer",
+                      "We'd like a Malware Analyzer demo to inspect where our apps send data."
+                    )
+                  }
+                  className="px-3.5 py-1.5 rounded-full bg-[#ffb200] text-[#201c1c] text-xs font-bold hover:bg-[#ffa000] transition-colors cursor-pointer"
+                >
+                  Book Demo
+                </button>
+              </div>
+            </div>
+          </motion.article>
+
+          {/* ==============================================================
+              CARD 2 (5 cols): OSINT PIPELINE — Signature Rootsight Amber
+              ============================================================== */}
+          <motion.article
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: 0.06 }}
+            className="lg:col-span-5 rounded-[26px] bg-[#ffb200] text-[#201c1c] p-6 sm:p-7 flex flex-col justify-between gap-4 relative overflow-hidden shadow-xl"
+          >
+            <div className="space-y-1">
+              <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#201c1c]/65">
+                02 / OSINT Pipeline
+              </span>
+              <h3
+                className="font-heading text-2xl sm:text-3xl font-normal leading-[1.06]"
+                style={{ fontFamily: "'Exposure', Georgia, serif" }}
+              >
+                Find verified intel on anyone.
+              </h3>
+              <p className="text-xs sm:text-sm text-[#201c1c]/80 font-medium leading-snug">
+                Turn a single handle, email, or phone into a connected investigative dossier.
               </p>
             </div>
 
-            <div className="pt-1 flex flex-wrap gap-3 items-center">
-              <a
-                href="#contact"
-                className="stay22-btn-yellow inline-flex items-center gap-2 text-xs sm:text-sm shadow-md hover:scale-105 transition-all"
-              >
-                <span>{activeTab.primaryCta}</span>
-                <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
-              </a>
-              <a
-                href="#live-lab"
-                className="stay22-btn-primary inline-flex items-center gap-2 text-xs sm:text-sm py-2.5 px-5 shadow-md hover:scale-105 transition-all"
-              >
-                <span>Try Live Lab</span>
-              </a>
-            </div>
-          </div>
+            {/* Minimal Editorial Swiss-Ink Constellation Drawn Directly on Amber */}
+            <div className="relative h-36 w-full my-1">
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full pointer-events-none">
+                {osintNodes.map((n, i) => (
+                  <line
+                    key={n.label}
+                    x1="50"
+                    y1="50"
+                    x2={n.x}
+                    y2={n.y}
+                    stroke="#201c1c"
+                    strokeOpacity={osintActive === i ? 0.85 : 0.28}
+                    strokeWidth={osintActive === i ? 0.9 : 0.5}
+                    strokeDasharray={osintActive === i ? "0" : "2 2"}
+                  />
+                ))}
+              </svg>
 
-          {/* Right Product Graphic Mockup - Dynamic Titanium Card */}
-          <div className="lg:col-span-5 relative flex justify-center items-center">
-            <RareFoxCard
-              key={activeTab.id}
-              title={activeTab.cardDetails.title}
-              ultraText={activeTab.cardDetails.ultraText}
-              engineTag={activeTab.cardDetails.engineTag}
-              cardNumber={activeTab.cardDetails.cardNumber}
-              cardHolder={activeTab.cardDetails.cardHolder}
-              validThru={activeTab.cardDetails.validThru}
-              engineSpecs={activeTab.cardDetails.engineSpecs}
-              airgapBadge={activeTab.cardDetails.airgapBadge}
-            />
-          </div>
+              {/* Center Seed */}
+              <div
+                style={{ left: "50%", top: "50%" }}
+                className="absolute -translate-x-1/2 -translate-y-1/2 px-3 py-1.5 rounded-full bg-[#201c1c] text-[#f2e4d8] font-mono text-[10px] font-bold shadow-md whitespace-nowrap"
+              >
+                1 SEED LEAD
+              </div>
+
+              {/* Interactive Surrounding Editorial Pills */}
+              {osintNodes.map((n, i) => (
+                <button
+                  key={n.label}
+                  type="button"
+                  onMouseEnter={() => setOsintActive(i)}
+                  onClick={() => setOsintActive(i)}
+                  style={{ left: `${n.x}%`, top: `${n.y}%` }}
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 px-2.5 py-1 rounded-xl border text-left transition-all cursor-pointer whitespace-nowrap ${
+                    osintActive === i
+                      ? "bg-[#201c1c] text-[#ffb200] border-[#201c1c] scale-105 shadow-md"
+                      : "bg-[#faf4ec] text-[#201c1c] border-[#201c1c]/20 hover:border-[#201c1c]"
+                  }`}
+                >
+                  <div className="text-[10px] font-bold leading-tight">{n.label}</div>
+                  <div className="text-[8.5px] font-mono opacity-75">{n.meta}</div>
+                </button>
+              ))}
+            </div>
+
+            <div className="pt-3 border-t border-[#201c1c]/15 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-mono font-bold text-[#201c1c]/75">
+                Days of OSINT → minutes
+              </span>
+              <button
+                type="button"
+                onClick={() => openInLab("osint")}
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#201c1c] text-[#f2e4d8] text-xs font-bold hover:bg-black transition-colors cursor-pointer"
+              >
+                <span>Open Graph</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </motion.article>
+
+          {/* ==============================================================
+              CARD 3 (5 cols): LLM AUTOMATION — Warm Paper Editorial Card
+              ============================================================== */}
+          <motion.article
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: 0.12 }}
+            className="lg:col-span-5 rounded-[26px] bg-[#faf4ec] text-[#201c1c] p-6 sm:p-7 flex flex-col justify-between gap-4 border border-[#262222]/12 shadow-lg"
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="space-y-1">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#786ddc]">
+                  03 / Custom LLM Automation
+                </span>
+                <h3
+                  className="font-heading text-2xl sm:text-3xl font-normal leading-[1.06]"
+                  style={{ fontFamily: "'Exposure', Georgia, serif" }}
+                >
+                  Give us your problem. We automate it.
+                </h3>
+                <p className="text-xs sm:text-sm text-[#201c1c]/75 font-medium leading-snug">
+                  Private LLM agents built around your exact repetitive workflow.
+                </p>
+              </div>
+            </div>
+
+            {/* Linear/Apple-Style Interactive Before ↔ After Tactile Switch */}
+            <div className="p-3.5 rounded-2xl bg-[#f2e4d8]/75 border border-[#262222]/10 space-y-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#201c1c]/60">
+                  {llmAutomated ? "With Rootsight LLM" : "Manual Process"}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setLlmAutomated((v) => !v)}
+                  className={`relative w-12 h-6 rounded-full transition-colors cursor-pointer ${
+                    llmAutomated ? "bg-[#201c1c]" : "bg-[#201c1c]/25"
+                  }`}
+                  aria-label="Toggle automation preview"
+                >
+                  <motion.span
+                    layout
+                    transition={{ type: "spring", stiffness: 450, damping: 28 }}
+                    className={`absolute top-1 w-4 h-4 rounded-full ${
+                      llmAutomated ? "right-1 bg-[#ffb200]" : "left-1 bg-white"
+                    }`}
+                  />
+                </button>
+              </div>
+
+              <div className="flex items-baseline justify-between gap-2">
+                <motion.div
+                  key={llmAutomated ? "auto" : "manual"}
+                  initial={{ opacity: 0, y: 6 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="font-heading text-3xl sm:text-4xl text-[#201c1c] leading-none"
+                  style={{ fontFamily: "'Exposure', Georgia, serif" }}
+                >
+                  {llmAutomated ? "14 seconds" : "6.5 hours"}
+                </motion.div>
+                <span
+                  className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold ${
+                    llmAutomated
+                      ? "bg-[#10b981]/15 text-[#047857]"
+                      : "bg-[#201c1c]/10 text-[#201c1c]/70"
+                  }`}
+                >
+                  {llmAutomated ? "PRIVATE ON-PREM AI" : "MANUAL TRIAGE"}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-[#262222]/10 flex items-center justify-between gap-2">
+              <button
+                type="button"
+                onClick={() => openInLab("llm")}
+                className="text-xs font-bold text-[#201c1c]/80 hover:text-[#201c1c] hover:underline cursor-pointer"
+              >
+                Simulate Your Problem
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  openInContact(
+                    "LLM Automation",
+                    "We have a repetitive workflow problem we want Rootsight to automate using private LLMs."
+                  )
+                }
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full bg-[#201c1c] text-[#f2e4d8] text-xs font-bold hover:bg-[#ffb200] hover:text-[#201c1c] transition-colors cursor-pointer"
+              >
+                <span>Share Problem</span>
+                <ArrowUpRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </motion.article>
+
+          {/* ==============================================================
+              CARD 4 (7 cols): VAPT SERVICES — Charcoal Architectural Card
+              ============================================================== */}
+          <motion.article
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.35, delay: 0.18 }}
+            className="lg:col-span-7 rounded-[26px] bg-[#2a2626] text-[#f2e4d8] p-6 sm:p-7 flex flex-col justify-between gap-4 border border-white/10 shadow-xl"
+          >
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="space-y-1 max-w-lg">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#ffb200]">
+                  04 / VAPT Services
+                </span>
+                <h3
+                  className="font-heading text-2xl sm:text-3xl font-normal text-white leading-[1.06]"
+                  style={{ fontFamily: "'Exposure', Georgia, serif" }}
+                >
+                  Manual + automated pentesting built for real attacks.
+                </h3>
+                <p className="text-xs sm:text-sm text-[#f2e4d8]/75 leading-snug">
+                  Chained business-logic &amp; exploit validation beyond checkbox scanners—complete with remediation &amp; re-testing.
+                </p>
+              </div>
+            </div>
+
+            {/* Wiz/Vercel-Style Interactive Attack Surface Selector */}
+            <div className="space-y-2.5">
+              <div className="grid grid-cols-4 gap-2">
+                {(["Web", "Mobile", "API", "Cloud"] as const).map((surface) => {
+                  const active = vaptSurface === surface;
+                  return (
+                    <button
+                      key={surface}
+                      type="button"
+                      onMouseEnter={() => setVaptSurface(surface)}
+                      onClick={() => setVaptSurface(surface)}
+                      className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all cursor-pointer ${
+                        active
+                          ? "bg-[#ffb200] text-[#201c1c] border-[#ffb200] shadow-md"
+                          : "bg-white/[0.04] text-white/75 border-white/10 hover:border-white/30"
+                      }`}
+                    >
+                      {surface}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="px-4 py-3 rounded-2xl bg-[#1c1919] border border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div>
+                  <span className="text-[10px] font-mono uppercase text-white/45 mr-2">
+                    {vaptSurface} AUDIT:
+                  </span>
+                  <span className="text-white font-semibold">
+                    {vaptDetails[vaptSurface].issue}
+                  </span>
+                </div>
+                <span className="px-2.5 py-0.5 rounded-full bg-[#10b981]/15 text-[#34d399] font-mono text-[10px] font-bold">
+                  {vaptDetails[vaptSurface].fix}
+                </span>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-[11px] font-mono text-white/55">
+                OWASP • CERT-In • ISO 27001 • Re-testing included
+              </span>
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => openInLab("vapt")}
+                  className="text-xs font-bold text-[#ffb200] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>See X-Ray</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    openInContact(
+                      "VAPT Services",
+                      `We'd like to scope a ${vaptSurface} VAPT audit with Rootsight.`
+                    )
+                  }
+                  className="px-3.5 py-1.5 rounded-full bg-[#f2e4d8] text-[#201c1c] text-xs font-bold hover:bg-[#ffb200] transition-colors cursor-pointer"
+                >
+                  Scope VAPT
+                </button>
+              </div>
+            </div>
+          </motion.article>
         </div>
       </div>
     </section>

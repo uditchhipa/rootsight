@@ -341,6 +341,17 @@ export function InteractiveCyberLab() {
 
   const [vaptView, setVaptView] = useState<"scanner" | "manual" | "remediated">("manual");
 
+  useEffect(() => {
+    const onSelectLab = (event: Event) => {
+      const custom = event as CustomEvent<{ mode?: LabMode }>;
+      if (custom.detail?.mode) {
+        setActiveMode(custom.detail.mode);
+      }
+    };
+    window.addEventListener("rootsight:select-lab", onSelectLab);
+    return () => window.removeEventListener("rootsight:select-lab", onSelectLab);
+  }, []);
+
   const handleSelectApp = (app: SampleApp) => {
     setSelectedApp(app);
     setIsScanningApp(true);
